@@ -1,32 +1,34 @@
-
 plugins {
-    alias(libs.plugins.kotlin.jvm)
-    alias(ktorLibs.plugins.ktor)
-    alias(libs.plugins.kotlin.serialization)
+    kotlin("jvm") version "1.9.20"
+    id("io.ktor.plugin") version "2.3.5"
+    kotlin("plugin.serialization") version "1.9.0"
 }
 
 group = "com.konsli"
-version = "1.0.0-SNAPSHOT"
+version = "1.0-SNAPSHOT"
 
 application {
-    mainClass = "io.ktor.server.netty.EngineMain"
+    mainClass.set("com.konsli.ApplicationKt")
 }
 
-kotlin {
-    jvmToolchain(21)
+repositories {
+    mavenCentral()
 }
+
 dependencies {
-    implementation(ktorLibs.serialization.kotlinx.json)
-    implementation(ktorLibs.server.callLogging)
-    implementation(ktorLibs.server.contentNegotiation)
-    implementation(ktorLibs.server.core)
-    implementation(ktorLibs.server.netty)
-    implementation(libs.exposed.core)
-    implementation(libs.exposed.r2dbc)
-    implementation(libs.h2database.h2)
-    implementation(libs.h2database.r2dbc)
-    implementation(libs.logback.classic)
+    // Ktor
+    implementation("io.ktor:ktor-server-netty:2.3.5")
+    implementation("io.ktor:ktor-server-content-negotiation:2.3.5")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.5")
 
-    testImplementation(kotlin("test"))
-    testImplementation(ktorLibs.server.testHost)
+    // Exposed (JDBC)
+    implementation("org.jetbrains.exposed:exposed-core:0.47.0")
+    implementation("org.jetbrains.exposed:exposed-dao:0.47.0")
+    implementation("org.jetbrains.exposed:exposed-jdbc:0.47.0")
+
+    // JDBC-драйвер H2 (в памяти или файл)
+    implementation("com.h2database:h2:2.2.224")
+
+    // Логирование (опционально)
+    implementation("ch.qos.logback:logback-classic:1.4.11")
 }
